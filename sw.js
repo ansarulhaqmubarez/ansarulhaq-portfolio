@@ -1,6 +1,6 @@
 /* Offline support. Network first, so updates always show; the cache is only a fallback. Change V when you want to clear old caches. */
-const V = "mub-v183";
-const CORE = ["./", "blog.html", "verify.html", "activity.html", "works.html", "assets/css/nh.css", "assets/js/nh.js", "assets/js/bot2.js",
+const V = "mub-v303";
+const CORE = ["./", "blog.html", "verify.html", "activity.html", "works.html", "assets/css/nh.css", "assets/css/ref.css", "assets/js/ref.js", "assets/js/nh.js", "assets/js/bot2.js",
   
   
   "assets/js/fbwall.js", "assets/js/shell2.js", "assets/css/bot2.css", "classic.html", "assets/js/early.js", "assets/js/foot2.js", "portfolio.html", "data/portfolio.js", "assets/js/portfolio.js", "toolkit.html", "directory.html", "project.html", "about.html", "library.html", "notes.html", "cv.html", "graphics.html", "auth.html", "course.html", "services.html", "academy.html", "terms.html", "privacy.html", "certificates.html", "timeline.html", "presskit.html", "account.html", "page.html", "contact.html", "faq.html", "feedback.html", "assets/js/nav2.js", "assets/css/nav2.css", "assets/css/pages4.css",

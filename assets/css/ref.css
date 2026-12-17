@@ -1,0 +1,114 @@
+/* ref.css — reference design (cream + white, calm) with a soft night theme. Loaded last on every page. */
+:root,:root[data-theme="light"],:root[data-theme="studio"]{
+  color-scheme:light;
+  /* home tokens (nh.css) */
+  --bg:#FBF7EE;--alt:#F4EEDF;--card:#FFFFFF;--ink:#231F33;--mut:#6A6577;--line:#E7DFCD;
+  --brand:#3B2F8A;--brandh:#2E2470;--acc:#1F8A8F;--accx:#3B2F8A;
+  /* inner tokens (style.css) */
+  --surface:#FFFFFF;--mute:#6A6577;--accent:#3B2F8A;--on-accent:#FFFFFF;--sky:#BFE5E3;--warm:#E6B450;--hot:#E08A6B;
+  --blob-o:.0;--grain-o:0;--shine:rgba(255,255,255,.7);
+  --glass:color-mix(in srgb,var(--surface) 80%,transparent);--glass-line:color-mix(in srgb,var(--ink) 10%,transparent);
+  --rf-soft:#EFE9F9;--rf-teal:#DDF1EF;--rf-amber:#FBEFD0;--rf-peach:#F9E3DA;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#15161D;--alt:#1A1C25;--card:#1F222D;--ink:#EDE9E0;--mut:#A9A5B5;--line:#2C2F3C;
+  --brand:#A89CFF;--brandh:#BFB5FF;--acc:#6CCBD0;--accx:#BFB5FF;
+  --surface:#1F222D;--mute:#A9A5B5;--accent:#A89CFF;--on-accent:#15131F;--sky:#2A4A4D;--warm:#E6B450;--hot:#E08A6B;
+  --blob-o:0;--grain-o:0;--shine:rgba(255,255,255,.06);
+  --glass:color-mix(in srgb,var(--surface) 82%,transparent);--glass-line:color-mix(in srgb,var(--ink) 10%,transparent);
+  --rf-soft:#26233A;--rf-teal:#18302F;--rf-amber:#332B18;--rf-peach:#34231F;
+}
+html,body{background:var(--bg)!important;color:var(--ink)}
+body::before,body::after{background:none!important}
+.bg-dk{background:var(--alt)!important;color:var(--ink)!important}
+.bg-alt{background:var(--alt)}
+.btn-p,.btn-h{background:var(--brand);color:#fff;border-color:var(--brand)}
+:root[data-theme="dark"] .btn-p,:root[data-theme="dark"] .btn-h{color:#15131F}
+.btn-p:hover,.btn-h:hover{background:var(--brandh)}
+/* ---------- home: hero ---------- */
+.rf-w{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+.rf-hero{background:radial-gradient(900px 420px at 85% -10%,var(--rf-soft),transparent 65%),radial-gradient(700px 420px at 0% 100%,var(--rf-teal),transparent 70%),var(--bg);padding:clamp(40px,6vw,88px) 0 clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+.rf-hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.rf-eyebrow{margin:0 0 14px;color:var(--accx);font-weight:700;font-size:clamp(14px,1.6vw,17px)}
+.rf-h1{margin:0;font-weight:900;line-height:1.25;font-size:clamp(40px,7.2vw,92px);color:var(--ink)}
+.rf-out{color:transparent;-webkit-text-stroke:2px var(--accx)}
+.rf-lead{margin:22px 0 0;max-width:34em;color:var(--mut);font-size:clamp(15px,1.7vw,19px);line-height:2}
+.rf-collage{position:relative;max-width:440px;width:100%;justify-self:center}
+.rf-col-g{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:4/3.4;padding:10px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 50px rgba(60,40,20,.10)}
+.rf-col-g img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.rf-c1{grid-row:span 2}
+.rf-tag{position:absolute;padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgba(60,40,20,.12);font-size:14px;color:var(--ink)}
+.rf-tag1{bottom:-14px;inset-inline-end:18px}.rf-tag2{top:-12px;inset-inline-end:18px;background:var(--brand);color:#fff;border-color:var(--brand)}
+:root[data-theme="dark"] .rf-tag2{color:#15131F}
+.rf-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.rf-door{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:84px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.rf-door:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(60,40,20,.10);border-color:var(--accx)}
+.rf-door b{display:block;font-size:17px;color:var(--ink)}.rf-door small{font-size:13px;color:var(--mut)}
+.rf-di{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}
+.rf-i{width:22px;height:22px}
+.rf-d1{background:var(--rf-teal);color:#0F6F74}.rf-d2{background:var(--rf-soft);color:var(--accx)}.rf-d3{background:var(--rf-amber);color:#8A5A00}
+:root[data-theme="dark"] .rf-d1{color:#6CCBD0}:root[data-theme="dark"] .rf-d3{color:#E6B450}
+@media(max-width:900px){.rf-hero-in{grid-template-columns:1fr}.rf-collage{max-width:380px;margin-top:8px}.rf-doors{grid-template-columns:1fr}}
+/* cards, sections, footer on home (Tailwind-compiled classes use the tokens) */
+.card{background:var(--card);border-color:var(--line)}
+.sec{background:var(--bg)}
+footer.bg-dk{background:var(--alt)!important;color:var(--mut)!important;border-top:1px solid var(--line)}
+footer.bg-dk h2,footer.bg-dk h3,footer.bg-dk h4,footer.bg-dk b,footer.bg-dk strong{color:var(--ink)!important}
+footer.bg-dk a{color:var(--mut)}footer.bg-dk a:hover{color:var(--accx)}
+/* ---------- inner pages: calm page banner, top bar, header ---------- */
+.ph1,h1.ph1{background:linear-gradient(135deg,var(--rf-soft),var(--rf-teal))!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 10px 30px rgba(60,40,20,.06)!important;-webkit-text-fill-color:var(--ink)}
+.ph1::before,.ph1::after{display:none!important}
+.ann{background:var(--alt)!important;color:var(--mut)!important;border-bottom:1px solid var(--line)}
+.ann a{color:var(--accx)!important}
+.lbl{color:var(--accx)!important}
+#site-header,header.sticky{background:color-mix(in srgb,var(--bg) 92%,transparent)!important;border-bottom:1px solid var(--line)!important}
+#site-header::after,#site-header::before{background:var(--line)!important;opacity:1}
+.btn,.hcta{border-color:var(--line)}
+a.hcta,.hcta,.btn.on,.cta .p{background:var(--brand)!important;color:#fff!important;background-image:none!important;border-color:var(--brand)!important}
+:root[data-theme="dark"] a.hcta,:root[data-theme="dark"] .hcta,:root[data-theme="dark"] .btn.on,:root[data-theme="dark"] .cta .p{color:#15131F!important}
+.dkm,.hm{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+html body main.page h1.ph1,html body main h1.ph1{background:linear-gradient(135deg,var(--rf-soft),var(--rf-teal))!important;background-image:linear-gradient(135deg,var(--rf-soft),var(--rf-teal))!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 10px 30px rgba(60,40,20,.06)!important;-webkit-text-fill-color:var(--ink)!important}
+html body main.page:not(.pf) .ph1,html body main.page .pf-hero,html body .pf-hero{background:linear-gradient(135deg,var(--rf-soft),var(--rf-teal))!important;background-size:100% 100%!important;animation:none!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 10px 30px rgba(60,40,20,.06)!important}
+html body main.page:not(.pf) .ph1 *,html body .pf-hero *{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;background-image:none!important}
+html body main.page:not(.pf) .ph1::before{display:none!important}
+html body main.page:not(.pf) .ph1::after,html body .pf-hero::after{background:var(--accx)!important;background-image:none!important;animation:none!important;height:3px!important;opacity:.55}
+html body .pf-hero p,html body .pf-hero .sub{color:var(--mut)!important;-webkit-text-fill-color:var(--mut)!important}
+/* featured works: bento (wide cards 1, 4, 6 on a 3-column grid) */
+@media(min-width:1024px){
+ #portfolio .grid.lg\:grid-cols-3>a:nth-child(1),#portfolio .grid.lg\:grid-cols-3>a:nth-child(4),#portfolio .grid.lg\:grid-cols-3>a:nth-child(6){grid-column:span 2}
+ #portfolio .grid.lg\:grid-cols-3>a:nth-child(1) .aspect-\[4\/3\],#portfolio .grid.lg\:grid-cols-3>a:nth-child(4) .aspect-\[4\/3\],#portfolio .grid.lg\:grid-cols-3>a:nth-child(6) .aspect-\[4\/3\]{aspect-ratio:16/9}
+}
+#portfolio .card{border-radius:22px}
+@media(min-width:1024px){
+ #portfolio .grid.lg\:grid-cols-3>a.card{display:flex;flex-direction:column}
+ #portfolio .grid.lg\:grid-cols-3>a.card>div:first-child{flex:1;aspect-ratio:auto!important;min-height:240px}
+}
+@media(min-width:1024px){#portfolio .grid.lg\:grid-cols-3>a.card>div:first-child{flex:none;height:280px;min-height:0}}
+
+/* ===== v302 · motion + polish (Emil Kowalski / Impeccable / Taste rules) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+/* specific properties, strong ease-out, fast hover (no transition:all) */
+.rf-door,.card,.btn,.hcta,.rf-tag,#portfolio a.card,.rf-hero a{transition:transform .2s var(--ease-out),box-shadow .2s var(--ease-out),border-color .16s ease,background-color .16s ease,color .16s ease}
+/* press feedback */
+.btn:active,.hcta:active,.rf-door:active,a.card:active,button:active{transform:scale(.97);transition-duration:.1s}
+/* hover lift only on real hover devices (no sticky hover on touch) */
+@media(hover:none){.rf-door:hover,a.card:hover{transform:none;box-shadow:none}}
+/* visible keyboard focus */
+:focus-visible{outline:2px solid var(--accx);outline-offset:3px;border-radius:8px}
+/* hero entrance: staggered, once, ease-out, never from scale(0) */
+@keyframes rfIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rf-hero .rf-eyebrow,.rf-hero h1,.rf-hero .rf-lead,.rf-hero .rf-collage,.rf-doors .rf-door{animation:rfIn .6s var(--ease-out) both}
+.rf-hero h1{animation-delay:.06s}.rf-hero .rf-lead{animation-delay:.12s}.rf-hero .rf-collage{animation-delay:.18s}
+.rf-doors .rf-door:nth-child(1){animation-delay:.24s}.rf-doors .rf-door:nth-child(2){animation-delay:.3s}.rf-doors .rf-door:nth-child(3){animation-delay:.36s}
+/* scroll reveal (class added by ref.js; no-JS stays visible) */
+.rv-on .rv{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.rv-on .rv.in{opacity:1;transform:none}
+/* quiet theme switch */
+html{transition:background-color .25s ease}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .rv-on .rv{opacity:1;transform:none}
+}
+/* v302 fix: h1.ph1 inside .pf-hero is just a title, not a second banner */
+html body main.page .pf-hero h1.ph1,html body .pf-hero h1.ph1{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--ink)!important}
